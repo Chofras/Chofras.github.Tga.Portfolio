@@ -1,0 +1,1127 @@
+/* =====================================================================
+   PORTFOLIO TEMPLATE — ONE STYLESHEET FOR EVERY PAGE
+   ---------------------------------------------------------------------
+    1. Theme ............ colors, fonts and sizes (change the look here)
+    2. Base ............. resets and default text
+    3. Building blocks .. container, panels, boxes, frames, headings,
+                          buttons, captions, video
+    4. Site header ...... name, role and menu at the top of every page
+    5. Site footer ...... contact info and internship note
+    6. Home page ........ featured projects, game grid, showreel
+    7. About page
+    8. Personal project pages (long level design breakdowns)
+    9. Group project pages (game-project-*.html)
+   10. Tablet ........... 761-1060 px wide
+   11. Mobile ........... everything that changes on small screens
+   ===================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Bitter:wght@900&family=Playfair+Display:wght@700&display=swap");
+
+
+/* =====================================================================
+   1. THEME — change colors, fonts and sizes for the whole site here
+   ===================================================================== */
+:root {
+  /* Colors */
+  --color-page: #5b464f;          /* page background */
+  --color-panel: #472836;         /* big rounded panels */
+  --color-box: #30292f;           /* dark text boxes inside panels */
+  --color-frame: #5b464f;         /* thin frame around images */
+  --color-thumb-border: #6f4343;  /* frame around game thumbnails */
+  --color-header: #000000;        /* top banner */
+  --color-footer: #000000;        /* bottom bar */
+  --color-text: #ffffff;
+  --color-text-muted: #a6a6a6;
+  --color-accent: #a799b7;        /* buttons and heading underlines */
+  --color-accent-hover: #689ade;  /* buttons when hovered */
+  --color-button-text: #000000;
+  --color-badge: #d4b754;         /* "Coming soon" starburst */
+  --color-badge-text: #fff5f0;
+  --color-linkedin: #007bb6;
+
+  /* Fonts (loaded from Google Fonts in the @import at the top) */
+  --font-display: "Bitter", Georgia, serif;                       /* big titles, weight 900 */
+  --font-body: "Assistant", "Helvetica Neue", Arial, sans-serif;  /* all other text */
+  --font-badge: "Playfair Display", Georgia, serif;               /* "Coming soon" badge */
+
+  /* Sizes */
+  --page-width: 980px;     /* width of the content column */
+  --gutter: 16px;          /* minimum space at the screen edges */
+  --header-height: 268px;
+  --header-image-position: center;  /* which part of a non-4:1 header image shows, e.g. "center 30%" */
+  --game-columns: 2;       /* columns in the group projects grid on the home page (2 or 4 for 8 projects) */
+  --radius-panel: 30px;
+  --radius-image: 10px;
+  --radius-pill: 60px;
+}
+
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+main { flex: 1; }
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding-left: 1.25em; }
+img, video, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+strong, b { font-weight: 600; }
+em, i { font-style: italic; }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px; left: 50%;
+  z-index: 10;
+  transform: translate(-50%, -200%);
+  padding: 8px 14px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { transform: translate(-50%, 0); }
+
+
+/* =====================================================================
+   3. BUILDING BLOCKS — reused on every page
+   ===================================================================== */
+
+/* Centered content column */
+.container {
+  width: min(var(--page-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Paragraph spacing: one empty line between paragraphs and lists */
+.prose > * + * { margin-top: 1.4em; }
+.prose ul { margin-top: 0.4em; }
+
+/* Big section title with a lavender underline, e.g. "PERSONAL PROJECTS" */
+.heading {
+  width: fit-content;
+  margin: 0 auto 32px;
+  padding: 0 3px 6px;
+  border-bottom: 2px solid var(--color-accent);
+  font: 900 35px/1.2 var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Smaller letter-spaced title, e.g. "ACT ONE" or "INSPIRATION & PRE-PROD" */
+.subheading {
+  width: fit-content;
+  margin: 0 auto 20px;
+  padding: 0 4px 5px;
+  border-bottom: 2px solid var(--color-accent);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Tiny letter-spaced label at the top of a box, e.g. "PITCH" */
+.label {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Pill buttons (menu and "Back / Next" links) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 126px;
+  height: 36px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-button-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+.button:hover { background: var(--color-accent-hover); }
+.button--small { min-width: 114px; height: 28px; padding: 0 16px; font-size: 14px; }
+
+/* Rounded dark-red panel that holds a whole section */
+.panel {
+  background: var(--color-panel);
+  border-radius: var(--radius-panel);
+}
+
+/* Dark rounded text box inside a panel */
+.box {
+  padding: 20px 28px 26px;
+  border: 1px solid var(--color-page);
+  border-radius: var(--radius-panel);
+  background: var(--color-box);
+}
+.box--roomy { padding-inline: 56px; }
+
+/* Image with a thin rounded frame. Images keep their own shape. */
+.frame {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--color-frame);
+  border-radius: var(--radius-image);
+  background: var(--color-frame);
+}
+.frame img { width: 100%; }
+/* Tall (portrait) image in a wide slot: keep it from growing huge */
+.frame--portrait { width: min(100%, 420px); margin-inline: auto; }
+
+.caption {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.caption--accent { color: var(--color-accent); font-style: italic; text-align: left; }
+.caption--left { text-align: left; }
+
+/* Text placed on top of an image (map labels, screenshot labels) */
+.overlay-label {
+  position: absolute;
+  font-size: clamp(9px, 2.8vw, 12px);
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+.overlay-label--corner { right: 10px; bottom: 8px; text-align: right; }
+
+/* 16:9 video. Put a YouTube <iframe> inside (see AGENTS.md → Videos). */
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+.video iframe,
+.video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* Shown until a real video is added */
+.video--placeholder {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+.video--placeholder::before {
+  content: "";
+  width: 72px;
+  height: 72px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='white'/%3E%3C/svg%3E")
+    center / 40px no-repeat;
+}
+
+/* Two equal columns of text */
+.columns-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 46px;
+}
+
+
+/* =====================================================================
+   4. SITE HEADER (built by js/site.js — edit your name/role there)
+   ===================================================================== */
+.site-header {
+  position: relative;
+  isolation: isolate;
+  height: var(--header-height);
+  overflow: hidden;
+  background: var(--color-header);
+}
+
+/* Placeholder <div data-include="header"> keeps the header's space until js/site.js builds it */
+[data-include="header"] { display: block; height: var(--header-height); background: var(--color-header); }
+
+/* Banner image: starts at the content column and fades into black */
+.site-header__media {
+  position: absolute;
+  top: 0;
+  bottom: 1px;
+  left: max(0px, (100% - var(--page-width)) / 2);
+  right: max(0px, (100% - var(--page-width)) / 2 - 83px);
+  z-index: -1;
+}
+.site-header__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--header-image-position); }
+.site-header__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-header) 0%, color-mix(in srgb, var(--color-header) 60%, transparent) 28%, transparent 52%),
+    linear-gradient(270deg, var(--color-header) 0%, transparent 10%);
+}
+
+.site-header__brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 46px;
+}
+
+.site-header__name {
+  position: relative;
+  padding: 0 6px 3px;
+  border-bottom: 2px solid var(--color-accent);
+  font: 900 clamp(34px, 5.2vw, 50px)/1.2 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Black angular shape behind the name */
+.site-header__name::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -26px;
+  bottom: -2px;
+  right: -34px;
+  width: 100vw;
+  background: var(--color-header);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 52%, calc(100% - 34px) 100%, 0 100%);
+}
+
+.site-header__role {
+  margin-top: 15px;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.site-header__nav {
+  display: flex;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+
+/* =====================================================================
+   5. SITE FOOTER (built by js/site.js)
+   ===================================================================== */
+.site-footer {
+  padding: 41px 0 50px;
+  background: var(--color-footer);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(180px, max-content) minmax(0, 1fr) auto;
+  align-items: start;
+  padding-inline: 38px;
+}
+
+.site-footer__name,
+.contact-name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.site-footer__name { padding-right: 20px; }
+
+.contact-lines {
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.contact-lines a { text-decoration: none; overflow-wrap: anywhere; }
+.contact-lines a:hover { text-decoration: underline; }
+
+.site-footer__note {
+  max-width: 562px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-left: 20px;
+}
+
+
+/* =====================================================================
+   6. HOME PAGE (index.html)
+   ===================================================================== */
+.section { padding-top: 37px; }
+.section + .section { padding-top: 40px; }
+.section:last-of-type { padding-bottom: 42px; }
+
+/* --- Featured personal projects: big image cards that bleed off-screen --- */
+.feature {
+  padding-block: 36px 37px;
+  background: var(--color-panel);
+}
+.feature + .feature { margin-top: 53px; }
+
+/* Panel reaches the LEFT screen edge, caption bottom-right */
+.feature--left {
+  margin-right: max(0px, (100% - var(--page-width)) / 2 - 34px);
+  padding-left: max(var(--gutter), (100% - var(--page-width)) / 2);
+  padding-right: 34px;
+  border-radius: 0 var(--radius-panel) var(--radius-panel) 0;
+}
+
+/* Panel reaches the RIGHT screen edge, caption bottom-left */
+.feature--right {
+  margin-left: max(0px, (100% - var(--page-width)) / 2 - 41px);
+  padding-left: 41px;
+  padding-right: max(var(--gutter), (100% - var(--page-width)) / 2);
+  padding-block: 50px 51px;
+  border-radius: var(--radius-panel) 0 0 var(--radius-panel);
+}
+
+.feature__link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-image);
+  background: var(--color-page);
+  text-decoration: none;
+}
+.feature__link img {
+  width: 100%;
+  aspect-ratio: 978 / 441;
+  object-fit: cover;
+}
+/* Soft shadow at the bottom so the title stays readable on bright images */
+.feature__link::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.feature__caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 21px;
+  right: 16px;
+  text-align: right;
+}
+.feature--right .feature__caption { right: auto; left: 18px; bottom: 15px; text-align: left; }
+
+.feature__title {
+  font: 900 45px/1.2 var(--font-display);
+  text-transform: uppercase;
+}
+.feature--right .feature__title { font-size: 35px; }
+
+.feature__subtitle {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* --- Group projects --- */
+.group-panel { padding: 41px 0 52px; }
+
+.panel__intro {
+  max-width: 380px;
+  margin-inline: auto;
+  font-size: 15px;
+  line-height: 1.27;
+  text-align: center;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--game-columns), minmax(0, 286px));
+  justify-content: center;
+  padding-left: 29px;
+  row-gap: 56px;
+  margin-top: 49px;
+  padding: 0;
+  list-style: none;
+}
+
+.game-card {
+  position: relative;
+  text-align: center;
+}
+
+.game-card__link {
+  display: block;
+  text-decoration: none;
+}
+
+.game-card__thumb {
+  position: relative;
+  width: 217px;
+  max-width: 100%;
+  aspect-ratio: 217 / 219;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--color-thumb-border);
+  border-radius: var(--radius-image);
+  background: var(--color-thumb-border);
+}
+.game-card__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.game-card__title {
+  font: 900 32px/1.2 var(--font-display);
+}
+
+.game-card__genre {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.muted { color: var(--color-text-muted); }
+
+/* Award badges shown to the left of a game card */
+.game-card__awards {
+  position: absolute;
+  top: -18px;
+  right: calc(100% - 23px);
+  width: 134px;
+}
+.game-card__awards img + img { margin-top: -12px; }
+
+/* Gold "COMING SOON" starburst on top of a thumbnail */
+.badge-coming-soon {
+  position: absolute;
+  inset: 0;
+  width: 73%;
+  height: 73%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  padding-top: 4px;
+  background: var(--color-badge);
+  clip-path: polygon(50% 0%, 54.5% 4.2%, 59.8% 1%, 63.4% 6%, 69.1% 3.8%, 71.7% 9.4%, 77.8% 8.4%, 79.2% 14.4%, 85.4% 14.6%, 85.6% 20.8%, 91.6% 22.2%, 90.6% 28.3%, 96.2% 30.9%, 94% 36.6%, 99% 40.2%, 95.8% 45.5%, 100% 50%, 95.8% 54.5%, 99% 59.8%, 94% 63.4%, 96.2% 69.1%, 90.6% 71.7%, 91.6% 77.8%, 85.6% 79.2%, 85.4% 85.4%, 79.2% 85.6%, 77.8% 91.6%, 71.7% 90.6%, 69.1% 96.2%, 63.4% 94%, 59.8% 99%, 54.5% 95.8%, 50% 100%, 45.5% 95.8%, 40.2% 99%, 36.6% 94%, 30.9% 96.2%, 28.3% 90.6%, 22.2% 91.6%, 20.8% 85.6%, 14.6% 85.4%, 14.4% 79.2%, 8.4% 77.8%, 9.4% 71.7%, 3.8% 69.1%, 6% 63.4%, 1% 59.8%, 4.2% 54.5%, 0% 50%, 4.2% 45.5%, 1% 40.2%, 6% 36.6%, 3.8% 30.9%, 9.4% 28.3%, 8.4% 22.2%, 14.4% 20.8%, 14.6% 14.6%, 20.8% 14.4%, 22.2% 8.4%, 28.3% 9.4%, 30.9% 3.8%, 36.6% 6%, 40.2% 1%, 45.5% 4.2%);
+  color: var(--color-badge-text);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  font: 700 26px/0.75 var(--font-badge);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* --- Showreel slideshow --- */
+.showreel-panel { padding: 51px 0; }
+.showreel-panel .panel__intro { max-width: none; font-size: 16px; line-height: 1.8; }
+
+.slideshow {
+  width: min(865px, 100% - 2 * var(--gutter));
+  margin: 27px auto 0;
+}
+
+.slideshow__stage {
+  position: relative;
+  aspect-ratio: 865 / 485;
+  overflow: hidden;
+  border: 1px solid var(--color-page);
+  border-radius: var(--radius-panel);
+  background: #000000;
+}
+.slideshow__image { width: 100%; height: 100%; object-fit: cover; }
+
+.slideshow__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 1px 0.15px #b2b2b2);
+}
+.slideshow__arrow svg { width: 23px; height: 39px; }
+.slideshow__arrow--prev { left: 12px; }
+.slideshow__arrow--next { right: 12px; }
+.slideshow__arrow[hidden] { display: none; }
+
+.slideshow__thumbs {
+  display: flex;
+  scroll-behavior: smooth;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slideshow__thumb {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 120px;
+  padding: 0;
+  border: 0;
+  background: #ffffff;
+  cursor: pointer;
+}
+.slideshow__thumbs > li { flex: 0 0 auto; }
+.slideshow__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.slideshow__thumb:focus-visible { z-index: 1; outline: 3px solid var(--color-accent); outline-offset: -3px; }
+.slideshow__thumb.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+
+/* =====================================================================
+   7. ABOUT PAGE (about.html)
+   ===================================================================== */
+.about {
+  padding: 56px 0;
+  background: var(--color-panel);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 345px 1fr;
+  column-gap: 45px;
+  align-items: start;
+}
+
+.about__portrait img {
+  aspect-ratio: 341 / 380;
+  object-fit: cover;
+}
+
+.about__extras {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.resume-card {
+  display: flex;
+  flex: 0 0 133px;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  height: 123px;
+  padding-top: 15px;
+  border-radius: var(--radius-panel);
+  background: var(--color-page);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.resume-card svg { width: 41px; height: 50px; }
+.resume-card span { max-width: 70px; text-decoration: underline; }
+
+.about-contact { min-width: 0; padding-top: 6px; }
+.about-contact__linkedin circle { fill: var(--color-linkedin); }
+.about-contact__linkedin { display: inline-block; margin-top: 8px; }
+.about-contact__linkedin svg { width: 41px; height: 41px; }
+
+.about__text {
+  min-height: 527px;
+  padding: 32px 32px 40px 36px;
+  border-radius: var(--radius-panel);
+  background: var(--color-page);
+  font-size: 15px;
+  line-height: 21px;
+}
+
+
+/* =====================================================================
+   8. PERSONAL PROJECT PAGES (personal-project-*.html)
+   ===================================================================== */
+.project { padding: 21px 0 40px; }
+
+/* One rounded panel per chapter (Overview, Process, ...) */
+.project-panel {
+  width: min(var(--page-width), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 25px 0 30px;
+  border: 1px solid var(--color-page);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+}
+.project-panel + .project-panel { margin-top: 48px; }
+.project-panel .heading { margin-bottom: 25px; padding-bottom: 0; border-bottom-width: 3px; }
+
+/* Title at the very top of the page */
+.project-title {
+  margin-top: -8px;
+  padding: 0 var(--gutter) 13px;
+  text-align: center;
+}
+.project-title__name {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 25px;
+  border-bottom: 2px solid var(--color-accent);
+  font: 900 40px/1.2 var(--font-display);
+  text-transform: uppercase;
+}
+.project-title__tagline { margin-top: 2px; font-size: 20px; line-height: 1.3; }
+
+/* Introduction + Pitch + Details row under the first video */
+.project-intro {
+  display: grid;
+  grid-template-columns: 505fr 334fr;
+  gap: 20px 48px;
+  align-items: start;
+  padding: 20px 45px 0 48px;
+}
+.project-intro__side { display: grid; gap: 13px; }
+.project-intro__side .box { padding-top: 12px; padding-bottom: 20px; }
+.project-intro__side .label { margin-bottom: 6px; }
+
+.pitch { font-style: italic; line-height: 1.6; text-align: center; }
+
+.details {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+}
+
+/* Full-width image + text box (Overview chapter) */
+.overview-text {
+  margin: 21px 52px 0;
+  padding: 29px 33px;
+}
+
+/* Text on the left, images on the right (Process chapter) */
+.split {
+  display: grid;
+  grid-template-columns: clamp(220px, 30%, 290px) 1fr;
+  gap: 19px;
+  align-items: start;
+  padding-inline: 32px 37px;
+}
+.split + .split { margin-top: 45px; }
+.split .subheading { width: auto; }
+.split .prose { padding-inline: 20px 30px; }
+.media-row .box { padding-inline: 16px; }
+.media-row .caption { font-size: 16px; }
+
+.media-stack { display: grid; gap: 22px; }
+.media-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 27px;
+}
+.media-row > * { flex: 1 1 0; min-width: 0; }
+
+/* Before → after image sequence */
+.steps__intro {
+  margin: 45px 0 20px;
+  padding-left: 52px;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 600;
+}
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 59px;
+  padding: 0 32px;
+  list-style: none;
+}
+.steps__item { flex: 0 1 251px; font-size: 14px; }
+/* .steps__media wraps the .frame, so the arrow is not clipped by the frame */
+.steps__media { position: relative; margin-bottom: 12px; }
+.steps__item + .steps__item .steps__media::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -59px;
+  width: 59px;
+  height: 26px;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 26'%3E%3Cpath d='M6 13h42M38 4l10 9-10 9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 46px no-repeat;
+}
+
+.divider {
+  width: 268px;
+  margin: 45px auto 44px;
+  border: 0;
+  border-top: 2px solid var(--color-accent);
+}
+.video--inset { width: min(865px, 100% - 2 * var(--gutter)); margin: 0 auto 21px; }
+
+/* Walkthrough: one "act" = map + screenshots + text */
+.act { padding-inline: 29px 26px; }
+.act + .act,
+.act + .duo-group,
+.duo-group + .duo-group { margin-top: 60px; }
+
+.act__grid {
+  display: grid;
+  grid-template-columns: 475fr 432fr;
+  gap: 18px;
+  align-items: start;
+}
+.act__col { display: grid; gap: 20px; align-content: start; }
+.act__col .box { margin-top: 8px; }
+.act__row { margin-top: 30px; }
+.act__map { border-color: var(--color-box); background: var(--color-box); }
+.act__wide { margin-top: 34px; }
+
+/* Text box next to an image, alternating sides (encounters, storytelling) */
+.duo-group { padding-inline: 32px; }
+.duo {
+  display: grid;
+  grid-template-columns: 480fr 415fr;
+  gap: 23px;
+  align-items: center;
+}
+.duo:has(> .box:first-child) { grid-template-columns: 415fr 480fr; }
+.duo + .duo { margin-top: 24px; }
+
+/* Closing thoughts: one big box with two columns */
+.closing { margin-inline: 60px; padding: 27px 28px 32px; }
+.closing figure .frame { max-width: 346px; }
+.closing .caption { margin-top: 12px; font-size: 15px; text-align: left; }
+
+/* "← Back" and "Next project →" buttons */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 23px var(--gutter) 0;
+}
+
+
+/* =====================================================================
+   9. GROUP PROJECT PAGES (game-project-*.html)
+   ===================================================================== */
+.game-page {
+  width: min(var(--page-width), 100% - 2 * var(--gutter));
+  margin: 27px auto 35px;
+  padding: 34px 0 57px;
+  overflow: hidden;
+  border: 1px solid var(--color-page);
+  border-radius: var(--radius-panel);
+  background: var(--color-box);
+}
+
+.game-page__header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  column-gap: 49px;
+  margin-bottom: 30px;
+  padding-inline: var(--gutter);
+}
+.game-page__title {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 0 2px;
+  border-bottom: 2px solid var(--color-accent);
+  font: 900 35px/1.2 var(--font-display);
+}
+.game-page__genre { margin-top: 6px; font-size: 15px; text-align: center; }
+.game-page__header > div:first-child { grid-column: 2; }
+.game-page__header-awards { display: flex; gap: 6px; justify-self: start; }
+.game-page__header-awards img { width: 63px; }
+
+.game-page__body {
+  display: grid;
+  gap: 25px;
+  width: min(668px, 100% - 2 * var(--gutter));
+  margin: 24px auto 0;
+  font-size: 16px;
+}
+
+/* Cover art | Pitch | Awards */
+.game-overview {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+.game-overview__cover { flex: 0 0 177px; }
+.game-overview__cover img { width: 177px; aspect-ratio: 177 / 300; object-fit: cover; }
+.game-overview__awards { flex: 0 0 148px; display: grid; }
+
+.pitch-box {
+  flex: 1;
+  min-height: 295px;
+  padding: 27px 39px 30px;
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+  text-align: center;
+}
+
+/* Small title with a thin line, e.g. "TEAM" or "DETAILS" */
+.mini-label {
+  width: fit-content;
+  margin: 0 auto 14px;
+  border-bottom: 1px solid var(--color-page);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Team credits | Details */
+.game-team {
+  display: grid;
+  grid-template-columns: 447px 1fr;
+  gap: 21px;
+  align-items: stretch;
+}
+.team-box {
+  display: grid;
+  grid-template-columns: 1fr 133px 1fr;
+  gap: 12px;
+  padding: 25px 10px;
+  text-align: center;
+}
+.team-logo img {
+  width: 133px;
+  aspect-ratio: 133 / 123;
+  object-fit: cover;
+  border: 1px solid var(--color-thumb-border);
+  border-radius: var(--radius-image);
+}
+.team-logo figcaption { margin-top: 6px; font-style: italic; }
+
+.credits dt { font-weight: 600; }
+.credits dd + dt { margin-top: 14px; }
+.details-box { padding: 25px 14px; text-align: center; }
+
+/* Notable contributions */
+.contributions {
+  padding: 33px 21px 40px 32px;
+  border: 1px solid var(--color-page);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+}
+.contributions__grid {
+  display: grid;
+  grid-template-columns: 189px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.contributions h3 { font-size: 16px; font-weight: 600; }
+.contributions .mini-label { margin-bottom: 26px; }
+.contributions .caption { margin-top: 20px; font-size: 16px; text-align: left; padding-left: 9px; }
+.team-box .mini-label { margin-bottom: 25px; }
+.details-box .mini-label { margin-bottom: 23px; }
+.details-box .credits dd + dt { margin-top: 23px; }
+
+/* Name, email and buttons at the bottom of group project pages */
+.contact-card {
+  margin-top: 50px;
+  text-align: center;
+}
+.contact-card__buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  margin-top: 26px;
+}
+
+
+/* =====================================================================
+   10. TABLET — between the phone layout and the full 980 px column
+   ===================================================================== */
+@media (min-width: 761px) and (max-width: 1060px) {
+  .feature--left { margin-right: 8px; padding-right: 16px; }
+  .feature--right { margin-left: 8px; padding-left: 16px; }
+}
+
+/* Award badges beside a game card only fit on wide screens */
+@media (max-width: 900px) {
+  .game-grid { padding-left: 0; }
+  .game-card__awards {
+    top: -10px;
+    right: auto;
+    left: -6px;
+    z-index: 1;
+    display: flex;
+    width: auto;
+  }
+  .game-card__awards img { width: 56px; }
+  .game-card__awards img + img { margin-top: 0; }
+}
+
+
+/* =====================================================================
+   11. MOBILE — screens narrower than 760px
+   ===================================================================== */
+@media (max-width: 760px) {
+  /* Header: image on top, name and menu underneath */
+  [data-include="header"] { height: 340px; }
+  .site-header { height: auto; padding: 36px var(--gutter) 28px; text-align: center; }
+  .site-header__media {
+    position: static;
+    width: 100%;
+    aspect-ratio: 1063 / 267;
+    margin-bottom: 22px;
+  }
+  .site-header__media::after { display: none; }
+  .site-header__inner { width: auto; }
+  .site-header__brand { display: flex; padding-top: 0; }
+  .site-header__name { font-size: clamp(26px, 8.5vw, 40px); white-space: normal; }
+  .site-header__name::before { display: none; }
+  .site-header__role { font-size: 17px; margin-top: 10px; }
+  .site-header__nav { margin-top: 22px; }
+
+  .site-footer { padding: 32px 0; text-align: center; }
+  .site-footer__inner { grid-template-columns: 1fr; gap: 20px; padding-inline: 0; }
+  .site-footer__note { max-width: none; font-size: 12px; }
+  .site-footer__nav { margin-left: 0; align-items: center; }
+
+  .heading { font-size: 28px; }
+  .columns-2 { grid-template-columns: 1fr; }
+
+  /* Home */
+  .feature,
+  .feature--left,
+  .feature--right {
+    margin: 0;
+    padding: 26px var(--gutter) 30px;
+    border-radius: 0;
+  }
+  .feature + .feature { margin-top: 24px; }
+  .feature__link { overflow: visible; background: none; }
+  .feature__link img { border-radius: var(--radius-image); }
+  .feature__link::after { display: none; }
+  .feature__caption,
+  .feature--right .feature__caption { position: static; margin-top: 12px; text-align: right; }
+  .feature--right .feature__caption { text-align: left; }
+  .feature__title,
+  .feature--right .feature__title { font-size: clamp(22px, 7.5vw, 30px); }
+  .feature__title,
+  .game-card__title { text-wrap: balance; }
+
+  .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 30px;
+    padding-inline: 14px;
+  }
+  .game-card__title { font-size: 19px; }
+  .panel__intro { padding-inline: var(--gutter); }
+  .game-card__genre { font-size: 15px; }
+  .game-card__awards img { width: 48px; }
+  .badge-coming-soon { font-size: 18px; }
+
+  .slideshow__thumb { width: 72px; height: 72px; }
+
+  /* About */
+  .about { padding: 32px 0; }
+  .about__grid { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .about__portrait { max-width: 345px; margin-inline: auto; }
+  .about__extras { flex-wrap: wrap; justify-content: center; }
+  .about__text { min-height: 0; padding: 24px 22px; }
+
+  /* Personal project pages */
+  .project-title__name { font-size: 30px; padding-inline: 10px; }
+  .project-intro,
+  .split,
+  .act__grid,
+  .duo { grid-template-columns: 1fr; }
+  .split,
+  .duo,
+  .duo:has(> .box:first-child) { grid-template-columns: minmax(0, 1fr); }
+  .project-intro,
+  .split,
+  .act,
+  .duo-group,
+  .steps { padding-inline: 10px; }
+  .box,
+  .box--roomy,
+  .overview-text,
+  .closing { padding-inline: 18px; }
+  .overview-text,
+  .closing { margin-inline: 10px; }
+  .pitch-box { padding-inline: 20px; }
+  .steps__intro { padding-left: 10px; }
+  .media-row { flex-direction: column; }
+  .media-row > * { width: 100%; }
+  .steps { flex-direction: column; align-items: center; gap: 30px; }
+  .steps__item { flex-basis: auto; width: min(251px, 100%); }
+  .steps__item + .steps__item .steps__media::before { display: none; }
+  .duo .frame,
+  .duo .video { order: -1; }
+
+  /* Group project pages */
+  .game-page__header { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .game-overview { flex-direction: column; align-items: center; }
+  .game-overview__cover,
+  .game-overview__awards { flex-basis: auto; }
+  .pitch-box { min-height: 0; width: 100%; }
+  .game-team { grid-template-columns: 1fr; }
+  .contributions__grid { grid-template-columns: 1fr; justify-items: center; }
+  .split .prose { padding-inline: 0; }
+  .game-overview__awards { grid-auto-flow: column; }
+  .game-overview__awards img { width: 110px; }
+  .team-box { grid-template-columns: 1fr; row-gap: 22px; }
+  .team-logo { order: -1; justify-self: center; }
+  .contributions { padding-inline: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
