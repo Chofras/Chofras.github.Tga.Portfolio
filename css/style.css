@@ -352,6 +352,9 @@ em, i { font-style: italic; }
   gap: 14px;
   margin-top: 15px;
 }
+.site-header__nav .button {
+  border-radius: 0;
+}
 
 
 /* =====================================================================
