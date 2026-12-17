@@ -3,7 +3,7 @@
    (the header, the footer and the contact blocks are built from them)
    ===================================================================== */
 const SITE = {
-  name: "Förnamn Efternamn",
+  name: "Tim Börrefors",
   role: "Level Designer",
   email: "fornamn.efternamn@example.com",
   phone: "+46 70 123 45 67",          // international format, so the tap-to-call link works abroad
