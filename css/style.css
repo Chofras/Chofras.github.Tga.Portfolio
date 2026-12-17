@@ -291,30 +291,20 @@ em, i { font-style: italic; }
 /* Placeholder <div data-include="header"> keeps the header's space until js/site.js builds it */
 [data-include="header"] { display: block; height: var(--header-height); background: var(--color-header); }
 
-/* Banner image: starts at the content column and fades into black */
-.site-header__media {
-  position: absolute;
-  top: 0;
-  bottom: 1px;
-  left: max(0px, (100% - var(--page-width)) / 2);
-  right: max(0px, (100% - var(--page-width)) / 2 - 83px);
-  z-index: -1;
-}
-.site-header__media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--header-image-position); }
-.site-header__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, var(--color-header) 0%, color-mix(in srgb, var(--color-header) 60%, transparent) 28%, transparent 52%),
-    linear-gradient(270deg, var(--color-header) 0%, transparent 10%);
+/* Keep the header image-free and center the personal text block */
+.site-header__media { display: none; }
+.site-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .site-header__brand {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 46px;
+  padding-top: 0;
 }
 
 .site-header__name {
@@ -325,18 +315,6 @@ em, i { font-style: italic; }
   letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-/* Black angular shape behind the name */
-.site-header__name::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -26px;
-  bottom: -2px;
-  right: -34px;
-  width: 100vw;
-  background: var(--color-header);
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 52%, calc(100% - 34px) 100%, 0 100%);
 }
 
 .site-header__role {
