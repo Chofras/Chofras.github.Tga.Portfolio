@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Project 1 | Förnamn Efternamn</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER: built from js/site.js (edit name, role and menu there) -->
+  <div data-include="header"></div>
+
+  <!-- Images for this page live in images/personal-project-1/ -->
+  <main id="main" class="project">
+
+    <!-- =============================================================
+         1. TITLE, TRAILER VIDEO, INTRODUCTION, PITCH, DETAILS
+         ============================================================= -->
+    <section class="project-panel">
+      <header class="project-title">
+        <h1 class="project-title__name">Personal Project 1</h1>
+        <p class="project-title__tagline">A short one-line pitch of the level.</p>
+      </header>
+
+      <!-- VIDEO: replace this placeholder with a YouTube embed (see AGENTS.md → Videos) -->
+      <div class="video video--placeholder">Trailer or highlight video</div>
+
+      <div class="project-intro">
+        <div class="box box--roomy">
+          <h2 class="label">Introduction</h2>
+          <div class="prose">
+            <p>Describe the goal of the project in two or three short paragraphs. What experience did you want the player to have?</p>
+            <p>Name the design pillars you worked with, for example level flow, pacing, combat spaces, stealth or exploration.</p>
+            <p>Keep it short. Recruiters skim, so let the images and videos do the heavy lifting.</p>
+          </div>
+        </div>
+
+        <div class="project-intro__side">
+          <div class="box">
+            <h2 class="label">Pitch</h2>
+            <p class="pitch">One or two sentences that sell the fantasy of your level, like the back of a game box.</p>
+          </div>
+          <div class="box">
+            <h2 class="label">Details</h2>
+            <ul class="details">
+              <li>5 weeks half time</li>
+              <li>Unreal Engine 5</li>
+              <li>Template or plugins used (and by whom)</li>
+              <li>Which assets you made yourself</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         2. OVERVIEW: full level map + short explanation
+         ============================================================= -->
+    <section class="project-panel">
+      <h2 class="heading">Overview</h2>
+
+      <figure class="frame">
+        <img src="images/personal-project-1/overview-map.png" width="978" height="608" alt="Overview map of the whole level">
+      </figure>
+
+      <div class="box overview-text columns-2">
+        <div class="prose">
+          <p>Explain the level at a glance: where it takes place and how the different areas connect.</p>
+          <p>Describe how the tension builds from act to act, all the way to the climax.</p>
+        </div>
+        <div>
+          <p>During the experience the objectives unfold like this:</p>
+          <ul>
+            <li>Objective 1: The first goal</li>
+            <li>Objective 2: The second goal</li>
+            <li>Objective 3: The final goal</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         3. PROCESS: text on the left, images on the right
+         Each <div class="split"> is one row. Copy a row to add more.
+         ============================================================= -->
+    <section class="project-panel">
+      <h2 class="heading">Process</h2>
+
+      <!-- Process row: inspiration -->
+      <div class="split">
+        <div>
+          <h3 class="subheading">Inspiration &amp; Pre-prod</h3>
+          <div class="prose">
+            <p>Where did the idea come from? Tell the story of how the concept started.</p>
+            <p>Which areas and elements did you find interesting, and what references did you gather?</p>
+            <p>Show mood boards, real-world references and early sketches in the images to the right.</p>
+          </div>
+        </div>
+        <div class="media-stack">
+          <div class="media-row">
+            <figure class="frame" style="flex: 1.4">
+              <img src="images/personal-project-1/reference-1.png" width="332" height="192" alt="Reference image">
+            </figure>
+            <figure>
+              <div class="frame"><img src="images/personal-project-1/reference-2.png" width="237" height="170" alt="Reference image"></div>
+              <figcaption class="caption"><em>A caption with a <a href="https://example.com">link to a source</a></em></figcaption>
+            </figure>
+          </div>
+          <figure class="frame">
+            <img src="images/personal-project-1/sketch.png" width="600" height="298" alt="Early sketch of the level">
+          </figure>
+        </div>
+      </div>
+
+      <!-- Process row: first version -->
+      <div class="split">
+        <div>
+          <h3 class="subheading">Based on a previous assignment</h3>
+          <div class="prose">
+            <p>Did the project start somewhere else, like a school assignment? Show the first version here.</p>
+            <p>What problems did you identify when you looked back at it?</p>
+            <ul>
+              <li>The level lacked action until the final section</li>
+              <li>The setting did not come across</li>
+              <li>Some areas had no clear purpose</li>
+            </ul>
+          </div>
+        </div>
+        <div class="media-row">
+          <figure>
+            <div class="frame"><img src="images/personal-project-1/old-version-1.png" width="295" height="434" alt="Screenshot of the first version"></div>
+            <figcaption class="caption">Old area name</figcaption>
+          </figure>
+          <div class="media-stack">
+            <figure class="frame">
+              <img src="images/personal-project-1/old-version-2.png" width="286" height="250" alt="Map of the first version">
+            </figure>
+            <div class="box">
+              <p class="label">Old overview</p>
+              <p class="caption">Explain the colors in your map. Blue could mean exploration or stealth and red could mean combat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process row: blockout -->
+      <div class="split">
+        <div>
+          <h3 class="subheading">Blockout workflow</h3>
+          <div class="prose">
+            <p>Explain how you built the level. Did you work at true scale from the start, or build sections separately and connect them later?</p>
+            <p>What worked, what did not, and how did you change your workflow?</p>
+          </div>
+        </div>
+        <figure>
+          <div class="frame"><img src="images/personal-project-1/blockout.png" width="598" height="361" alt="Blockout of the level"></div>
+          <figcaption class="caption caption--accent">During the blockout stage, I began experimenting with level flow by moving the sections around.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Process: before → after sequence -->
+      <p class="steps__intro">Here's an example of what that workflow looked like:</p>
+      <ol class="steps">
+        <li class="steps__item">
+          <div class="steps__media"><div class="frame"><img src="images/personal-project-1/iteration-1.png" width="247" height="294" alt="First iteration"></div></div>
+          <p><strong>Area name</strong> was originally the intro of the level. It had no combat and no vertical movement.</p>
+        </li>
+        <li class="steps__item">
+          <div class="steps__media"><div class="frame"><img src="images/personal-project-1/iteration-2.png" width="247" height="294" alt="Second iteration"></div></div>
+          <p>Later on I moved <strong>Area name</strong> further into the level and reconnected the passages.</p>
+        </li>
+        <li class="steps__item">
+          <div class="steps__media"><div class="frame"><img src="images/personal-project-1/iteration-3.png" width="247" height="294" alt="Final iteration"></div></div>
+          <p>The final version of <strong>Area name</strong> offers combat, stealth and vertical movement.</p>
+        </li>
+      </ol>
+
+      <hr class="divider">
+      <!-- VIDEO: replace with a YouTube embed, a looping clip or a GIF, or delete (see AGENTS.md → Videos) -->
+      <div class="video video--placeholder video--inset">Process video or GIF</div>
+    </section>
+
+    <!-- =============================================================
+         4. WALKTHROUGH & DESIGN
+         Each <div class="act"> is one act: map, screenshots and text.
+         Copy a whole act block to add Act Three, Four, ...
+         Labels on top of images: <span class="overlay-label" style="left: 30%; top: 20%">TEXT</span>
+         ============================================================= -->
+    <section class="project-panel">
+      <h2 class="heading">Walkthrough &amp; Design</h2>
+
+      <!-- ACT ONE -->
+      <div class="act">
+        <h3 class="subheading">Act One</h3>
+        <div class="act__grid">
+          <div class="act__col">
+            <figure class="frame act__map">
+              <img src="images/personal-project-1/act-1-map.png" width="475" height="491" alt="Map of act one">
+              <span class="overlay-label" style="left: 52%; top: 10%">3. Area name</span>
+              <span class="overlay-label" style="left: 60%; top: 22%">2. Area name</span>
+              <span class="overlay-label" style="left: 66%; top: 72%">1. Area name</span>
+            </figure>
+            <div class="box prose">
+              <p>The player, just like the main character, enters this level with no prior knowledge of the area.</p>
+              <p>Explain how the first act teaches the controls and the combat, and how vantage points let the player plan their approach.</p>
+            </div>
+          </div>
+          <div class="act__col">
+            <figure class="frame">
+              <img src="images/personal-project-1/act-1-shot-1.png" width="428" height="203" alt="Screenshot of area 1">
+              <span class="overlay-label overlay-label--corner">1. Area name</span>
+            </figure>
+            <figure class="frame">
+              <img src="images/personal-project-1/act-1-shot-2.png" width="428" height="203" alt="Screenshot of area 2">
+              <span class="overlay-label overlay-label--corner">2. Area name</span>
+            </figure>
+            <figure class="frame">
+              <img src="images/personal-project-1/act-1-shot-3.png" width="428" height="203" alt="Screenshot of area 3">
+              <span class="overlay-label overlay-label--corner">3. Area name</span>
+            </figure>
+          </div>
+        </div>
+        <!-- Video next to text. Swap the two children to flip the sides. -->
+        <div class="duo act__row">
+          <!-- VIDEO: replace with a YouTube embed or delete (see AGENTS.md → Videos) -->
+          <div class="video video--placeholder">Opening shot video</div>
+          <div class="box prose">
+            <p>Describe the opening shot. What does the player see first, and which landmark orients them through the whole level?</p>
+            <p>Explain how the view opens up to reveal the important locations.</p>
+          </div>
+        </div>
+        <figure class="frame act__wide">
+          <img src="images/personal-project-1/act-1-goals.png" width="914" height="431" alt="Establishing shot with short, mid and long term goals">
+          <span class="overlay-label" style="left: 22%; top: 12%">Long term goal</span>
+          <span class="overlay-label" style="left: 62%; top: 24%">Mid term goal</span>
+          <span class="overlay-label" style="left: 57%; top: 72%">Short term goal</span>
+        </figure>
+      </div>
+
+      <!-- ACT TWO -->
+      <div class="act">
+        <h3 class="subheading">Act Two</h3>
+        <div class="act__grid">
+          <div class="act__col">
+            <figure class="frame act__map">
+              <img src="images/personal-project-1/act-2-map.png" width="475" height="491" alt="Map of act two">
+              <span class="overlay-label" style="left: 4%; top: 8%">4. Area name</span>
+              <span class="overlay-label" style="left: 58%; top: 70%">5. Area name</span>
+              <span class="overlay-label" style="left: 58%; top: 92%">6. Area name</span>
+            </figure>
+            <div class="box prose">
+              <p>Explain how this act changes the rhythm. Maybe it gives the player more freedom with vertical movement and stealth.</p>
+              <p>Where do you let the tension drop, and why?</p>
+            </div>
+          </div>
+          <div class="act__col">
+            <figure class="frame">
+              <img src="images/personal-project-1/act-2-shot-1.png" width="428" height="203" alt="Screenshot of area 4">
+              <span class="overlay-label overlay-label--corner">4. Area name</span>
+            </figure>
+            <figure class="frame">
+              <img src="images/personal-project-1/act-2-shot-2.png" width="428" height="203" alt="Screenshot of area 5">
+              <span class="overlay-label overlay-label--corner">5. Area name</span>
+            </figure>
+            <figure class="frame">
+              <img src="images/personal-project-1/act-2-shot-3.png" width="428" height="203" alt="Screenshot of area 6">
+              <span class="overlay-label overlay-label--corner">6. Area name</span>
+            </figure>
+          </div>
+        </div>
+        <!-- Text next to video. Swap the two children to flip the sides. -->
+        <div class="duo act__row">
+          <div class="box prose">
+            <p>Describe the choices the player has when entering this area. The straightforward path, and the sneaky one.</p>
+            <p>What does the player learn or unlock here?</p>
+          </div>
+          <!-- VIDEO: replace with a YouTube embed or delete (see AGENTS.md → Videos) -->
+          <div class="video video--placeholder">Stealth route video</div>
+        </div>
+      </div>
+
+      <!-- ENCOUNTER BREAKDOWN: text next to images, alternating sides -->
+      <div class="duo-group">
+        <h3 class="subheading">One combat space, three encounters</h3>
+        <div class="duo">
+          <figure class="frame">
+            <img src="images/personal-project-1/encounter-1.png" width="415" height="270" alt="First encounter">
+          </figure>
+          <div class="box prose">
+            <p>Break down one of your combat spaces. How is it set up, and what does the player see when they enter?</p>
+            <p>Which side has the upper hand, and how does the space push the player forward?</p>
+          </div>
+        </div>
+        <div class="duo">
+          <div class="box prose">
+            <p><em>Become</em> the hunter. Describe how the same space changes in the next encounter.</p>
+            <p>Explain what the player can now do that they could not do before.</p>
+          </div>
+          <figure class="frame">
+            <img src="images/personal-project-1/encounter-2.png" width="415" height="270" alt="Second encounter">
+          </figure>
+        </div>
+      </div>
+
+      <!-- ENVIRONMENTAL STORYTELLING -->
+      <div class="duo-group">
+        <h3 class="subheading">Environmental storytelling</h3>
+        <div class="duo">
+          <div class="box prose">
+            <p>Show how the environment tells the story. Which side scenes did you build, and what should the player understand from them?</p>
+            <p>Mention games that inspired you.</p>
+          </div>
+          <figure class="frame">
+            <img src="images/personal-project-1/storytelling.png" width="415" height="270" alt="Environmental storytelling scene">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         5. CLOSING THOUGHTS
+         ============================================================= -->
+    <section class="project-panel">
+      <h2 class="heading">Closing Thoughts</h2>
+
+      <div class="box closing columns-2">
+        <div class="prose">
+          <p>What did you learn from this project, and what are you proud of?</p>
+          <p>What was harder than expected, and how did you solve it?</p>
+          <figure>
+            <div class="frame"><img src="images/personal-project-1/closing.png" width="342" height="136" alt="An area that was cut"></div>
+            <figcaption class="caption"><em>An area that got cut, now used as a backdrop.</em></figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <p>Looking back, what would you do differently? Scope, features, workflow?</p>
+          <p>Which tools or templates helped you, and which got in the way?</p>
+          <p>In the end, how close did the result get to what you had envisioned?</p>
+          <p>Will you pick the concept up again?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================
+         6. PLAYTHROUGH VIDEO + BACK / NEXT BUTTONS
+         ============================================================= -->
+    <section class="project-panel">
+      <h2 class="heading">Playthrough</h2>
+
+      <!-- VIDEO: replace this placeholder with a YouTube embed (see AGENTS.md → Videos) -->
+      <div class="video video--placeholder">Full playthrough video</div>
+
+      <nav class="pager" aria-label="More projects">
+        <a class="button" href="index.html">← Back</a>
+        <a class="button" href="personal-project-2.html">Personal Project 2 →</a>
+      </nav>
+    </section>
+
+  </main>
+
+  <!-- FOOTER: built from js/site.js -->
+  <div data-include="footer"></div>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

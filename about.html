@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About me | Förnamn Efternamn</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER: built from js/site.js (edit name, role and menu there) -->
+  <div data-include="header"></div>
+
+  <main id="main" class="about">
+    <h1 class="visually-hidden">About me</h1>
+
+    <div class="container about__grid">
+
+      <!-- LEFT COLUMN: photo, resume download and contact -->
+      <div class="about__aside">
+        <figure class="frame about__portrait">
+          <img src="images/about/portrait.png" width="341" height="380" alt="Portrait of Förnamn Efternamn">
+        </figure>
+
+        <div class="about__extras">
+          <!-- RESUME: replace files/resume.pdf with your CV (or change the href) -->
+          <a class="resume-card" href="files/resume.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 41 50" aria-hidden="true">
+              <path d="M2 2h25l12 12v34H2z M27 2v12h12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Download resume</span>
+          </a>
+
+          <!-- CONTACT block: built from js/site.js (email, phone, LinkedIn) -->
+          <div data-include="about-contact"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: about text. One <p> per paragraph. -->
+      <div class="about__text prose">
+        <p>Welcome to my portfolio!</p>
+        <p>I'm a level designer studying at The Game Assembly. I love building spaces that guide the player without them noticing, and levels where every corner has a reason to exist. Replace this paragraph with a short introduction of who you are and what drives you as a designer.</p>
+        <p>Write a few sentences about how you work. Do you start on paper or straight in the editor? Do you care most about flow, combat spaces, puzzles or environmental storytelling? Tell the reader what makes your levels yours.</p>
+        <p>Finish with what you are looking for, for example an internship in level design, and which kinds of games you would love to work on.</p>
+        <p>Thank you for checking out my portfolio.<br>Do not hesitate to get in contact! ♥</p>
+        <p>/Förnamn</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER: built from js/site.js -->
+  <div data-include="footer"></div>
+
+  <script src="js/site.js"></script>
+</body>
+</html>
